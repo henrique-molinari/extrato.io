@@ -21,7 +21,7 @@
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![JWT](https://img.shields.io/badge/Auth-JWT%20%2B%20Refresh-orange)
-![Licença](https://img.shields.io/badge/uso-educacional-lightgrey)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-propriet%C3%A1ria-red)](LICENSE)
 
 [Funcionalidades](#-funcionalidades) ·
 [Arquitetura](#-arquitetura) ·
@@ -288,6 +288,10 @@ O logo é um **E** desenhado como as linhas de um extrato: a barra do meio, em v
 | Verde vivo | `#00e394` | destaques e o ponto do `.io` |
 
 Tipografia: [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans).
+
+## 📄 Licença
+
+Software **proprietário**: todos os direitos reservados à Guaxim, de Henrique Molinari e João Augusto de Freitas. Cópia, uso, hospedagem ou plágio sem autorização escrita são proibidos. Veja [LICENSE](LICENSE).
 
 ---
 
