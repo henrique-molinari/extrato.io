@@ -13,7 +13,7 @@ export default function MenuLateral({ modulos, moduloAtual, aoEscolher, usuario,
       <div className="marca">
         <div className="marca-icone"><Landmark size={20} /></div>
         <div>
-          <strong>Fluxo Contábil</strong>
+          <strong>Extrato.io</strong>
           <small>Extratos OFX</small>
         </div>
       </div>

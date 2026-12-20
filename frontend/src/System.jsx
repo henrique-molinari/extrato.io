@@ -33,7 +33,7 @@ export default function Sistema() {
 
       <main className="conteudo">
         <header className="topo">
-          <div className="trilha">Fluxo Contábil / {modulo.grupo}</div>
+          <div className="trilha">Extrato.io / {modulo.grupo}</div>
           <h1>{modulo.nome}</h1>
           <p>{modulo.descricao}</p>
         </header>

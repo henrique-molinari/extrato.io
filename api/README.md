@@ -19,7 +19,7 @@ api/
 
 **Pastas:** `01 Autenticação` (401) · `02 Analista fiscal` · `03 Estagiário` · `04 Gestor` (inclui o fluxo de tarefa delegada) · `05 Validação e erros`. Requisições marcadas com *(PROIBIDO)* devem responder **403**.
 
-**Testes:** aba **Test** do Insomnia, 6 suítes e 78 testes (um por requisição, conferindo status e partes do corpo). Rode as suítes **na ordem** — as pastas dependem umas das outras (ex.: o gestor delega uma tarefa que o analista depois conclui). O limite de logins é 20 a cada 15 minutos por IP; para rodar tudo várias vezes seguidas, suba a API com `NODE_ENV=test`.
+**Testes:** aba **Test** do Insomnia, 6 suítes e 119 testes (um por requisição, conferindo status e partes do corpo). Rode as suítes **na ordem** — as pastas dependem umas das outras (ex.: o gestor delega uma tarefa que o analista depois conclui). O limite de logins é 20 a cada 15 minutos por IP; para rodar tudo várias vezes seguidas, suba a API com `NODE_ENV=test`.
 
 ## Rotas
 

@@ -1,8 +1,12 @@
 <div align="center">
 
-# 💸 Fluxo Contábil
+<img src="assets/banner.png" alt="Extrato.io — Do extrato bancário à informação" width="100%">
 
-**Mini ERP financeiro que transforma extratos bancários OFX em informação: importa, classifica, analisa e exporta.**
+<br>
+
+**Mini ERP financeiro que transforma extratos bancários OFX em informação:<br>importa, classifica, analisa e exporta.**
+
+<br>
 
 ![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
@@ -13,11 +17,19 @@
 ![JWT](https://img.shields.io/badge/Auth-JWT%20%2B%20Refresh-orange)
 ![Licença](https://img.shields.io/badge/uso-educacional-lightgrey)
 
+[Funcionalidades](#-funcionalidades) ·
+[Arquitetura](#-arquitetura) ·
+[Como rodar](#-como-rodar) ·
+[Testes](#-testes) ·
+[API](api/README.md)
+
 </div>
 
 ---
 
-## ✨ O que o sistema faz
+## ✨ Funcionalidades
+
+O **Extrato.io** transforma o arquivo que o banco entrega (OFX) em informação pronta para decidir:
 
 - 📥 **Importa extratos OFX** (formato SGML dos bancos brasileiros) com **prévia antes de gravar** e detecção de contas duplicadas.
 - 🏷️ **Classifica automaticamente** cada movimentação em categorias (aluguel, energia, folha...) e permite ajuste manual.
@@ -27,14 +39,14 @@
 - 💬 **Comentários** do analista em cada conta e ✅ **tarefas delegadas** pelo gestor (ex.: "preciso do balanço de setembro").
 - 🛡️ **Segurança de verdade no backend**: JWT de curta duração, refresh token com rotação, bcrypt, validação com zod, limite de tentativas de login e proteção contra CSV injection.
 
-## 🧰 Tecnologias
+## 🧰 Stack
 
 | Camada | Tecnologias |
 | --- | --- |
 | Backend | Node.js 20, Express 4, `sequelize` (ORM), `pg`, `zod`, `jsonwebtoken`, `bcryptjs`, `multer`, `exceljs`, `helmet`, `cors`, `express-rate-limit` |
 | Banco | PostgreSQL, acessado pelo ORM Sequelize (models em `backend-api/src/shared/models/`) e migrações SQL numeradas |
 | Frontend | React 18, Vite 5, Recharts, Lucide Icons |
-| Testes | `node:test` (unitários e integração) e coleção do Insomnia com 78 testes |
+| Testes | `node:test` (unitários e integração) e coleção do Insomnia com 119 testes |
 | Documentação | Diagramas PlantUML (classes e DER) |
 
 ## 🏗️ Arquitetura
@@ -56,7 +68,7 @@ Cada requisição passa por **autenticar** (quem é você? → 401) e **autoriza
 
 ---
 
-## Perfis de usuário
+## 👥 Perfis de usuário
 
 | | Analista fiscal | Estagiário | Gestor (head) |
 | --- | :---: | :---: | :---: |
@@ -73,10 +85,10 @@ Cada requisição passa por **autenticar** (quem é você? → 401) e **autoriza
 
 A tabela é definida em um único arquivo: [backend-api/src/config/permissions.js](backend-api/src/config/permissions.js).
 
-## Estrutura de pastas
+## 📁 Estrutura de pastas
 
 ```
-fluxo-contabil/
+extrato.io/
 ├── database/                 # Banco de dados
 │   └── migrations/           #   scripts SQL numerados (001_..., 002_...)
 ├── backend-api/              # API em Node.js + Express
@@ -96,7 +108,7 @@ fluxo-contabil/
 │           ├── export/       #     csv, xlsx, txt, ofx
 │           └── tasks/        #     tarefas delegadas pelo gestor
 ├── api/                      # Documentação e testes da API
-│   ├── insomnia/             #   coleção do Insomnia (78 requisições + testes)
+│   ├── insomnia/             #   coleção do Insomnia (119 requisições + testes)
 │   ├── examples/             #   extratos .ofx para testar a importação
 │   └── README.md             #   lista de rotas
 ├── diagrams/                 # Diagramas PlantUML (classes.puml, layers.puml e erd.puml)
@@ -110,7 +122,7 @@ fluxo-contabil/
         └── modules/          #   uma pasta por módulo (mesmos nomes do backend)
 ```
 
-## Como rodar
+## 🚀 Como rodar
 
 **Pré-requisitos:** Node.js 20 ou superior e o PostgreSQL instalado (local ou na nuvem, como o [Neon](https://neon.tech)).
 
@@ -163,7 +175,7 @@ npm run dev
 5. Saia e entre como **estagiário** (só importa e vê a lista) e como **gestor** (vê análise, exporta, delega tarefas e gerencia usuários). Cada menu aparece conforme as permissões do perfil.
 6. Teste também o arquivo inválido [api/examples/invalid_file.txt](api/examples/invalid_file.txt): deve ser recusado com mensagem de erro.
 
-Para testar a API sem o frontend, importe a coleção [api/insomnia/ofx-insomnia.json](api/insomnia/ofx-insomnia.json) no Insomnia. Os testes automatizados estão na seção [Testes](#testes).
+Para testar a API sem o frontend, importe a coleção [api/insomnia/ofx-insomnia.json](api/insomnia/ofx-insomnia.json) no Insomnia. Os testes automatizados estão na seção [Testes](#-testes).
 
 Abra `http://localhost:5173`. Usuários criados pelo `db:seed` (senha `Mudar@123`, ou o valor de `SEED_SENHA`):
 
@@ -175,7 +187,7 @@ Abra `http://localhost:5173`. Usuários criados pelo `db:seed` (senha `Mudar@123
 
 > Já usava a versão em Python? As migrações preservam a tabela `movimentacoes` existente, só acrescentam colunas novas.
 
-## Componentes e hooks do frontend
+## 🧩 Componentes e hooks do frontend
 
 Os nomes de arquivos são em inglês. Os componentes usam **PascalCase** (`Button.jsx`, `TaskTable.jsx`) e os hooks começam com `use` (`useRequest.js`). Dentro do código, variáveis, funções e componentes seguem em português (ex.: o arquivo `Button.jsx` exporta o componente `Botao`). Cada módulo é dividido em componentes pequenos, e o que se repete fica em `frontend/src/shared/`:
 
@@ -188,7 +200,7 @@ Os nomes de arquivos são em inglês. Os componentes usam **PascalCase** (`Butto
 | `useForm.js` | formulário que abre e fecha, liga os campos e trata o envio |
 | `useMessage.js`, `usePreference.js`, `useHashRoute.js` | aviso de sucesso/erro, escolha salva no navegador e navegação pela URL (`#tarefas`) |
 
-## Autenticação e autorização
+## 🔐 Autenticação e autorização
 
 São duas etapas separadas, cada uma com seu middleware:
 
@@ -202,7 +214,7 @@ Detalhes do login:
 - Senhas com bcrypt; mesma resposta para "e-mail inexistente" e "senha errada"; limite de tentativas de login.
 - Desativar um usuário ou mudar o perfil dele vale **imediatamente** (o perfil é lido do banco a cada chamada).
 
-## Módulos do backend
+## 🧱 Módulos do backend
 
 Cada pasta em `backend-api/src/modules/` segue o mesmo padrão em três camadas, cada uma com uma responsabilidade:
 
@@ -216,7 +228,7 @@ Os serviços recebem o repositório pelo construtor (injeção de dependência),
 
 A lista completa de rotas e permissões está em [api/README.md](api/README.md).
 
-## Testes
+## 🧪 Testes
 
 ```bash
 cd backend-api
@@ -232,7 +244,7 @@ PGDATABASE=ofx_teste npm run db:migrar && PGDATABASE=ofx_teste npm run test:inte
 
 Também há a coleção do **Insomnia** em [api/insomnia/ofx-insomnia.json](api/insomnia/ofx-insomnia.json), com requisições organizadas por perfil e suítes de teste (aba *Test*). Veja [api/README.md](api/README.md).
 
-## Classificação automática
+## 🏷️ Classificação automática
 
 Se a descrição da conta (sem acento e em maiúsculas) contiver uma das palavras abaixo, ela recebe a categoria correspondente. O resto fica como **Sem categoria** até o analista classificar.
 
@@ -250,15 +262,31 @@ Se a descrição da conta (sem acento e em maiúsculas) contiver uma das palavra
 
 As regras ficam em [classifier.js](backend-api/src/modules/treatment/classifier.js). Outras categorias disponíveis para escolha manual: *Outros* e *Sem categoria*.
 
-## Diagramas
+## 🗺️ Diagramas
 
 Em [diagrams/](diagrams/) estão o **diagrama de classes** ([classes.puml](diagrams/classes.puml)), o das **camadas** da API ([layers.puml](diagrams/layers.puml)) e o **DER** do banco ([erd.puml](diagrams/erd.puml)). Abra no VS Code com a extensão *PlantUML* ou cole o conteúdo em [plantuml.com](https://www.plantuml.com/plantuml).
 
-## Segurança do repositório
+## 🛡️ Segurança do repositório
 
 - `env/.env` (senhas e segredo do JWT) e `node_modules/` estão no `.gitignore`: **nunca** vão para o Git. Só o modelo [env/.env.example](env/.env.example) é versionado.
 - Os usuários de teste (`*@ofx.com`, senha `Mudar@123`) existem **apenas para desenvolvimento**. Troque ou desative antes de publicar em produção.
 
-## Autor
+## 🎨 Identidade visual
 
-Feito por [Henrique Molinari](https://github.com/henrique-molinari).
+O logo é um **E** desenhado como as linhas de um extrato: a barra do meio, em verde, representa a movimentação classificada, e o ponto final é o `.io`. Os arquivos ficam em [assets/](assets/) (`logo.svg`, `banner.svg` e `banner.png`).
+
+| Cor | Hex | Uso |
+| --- | --- | --- |
+| Verde-petróleo | `#0a2b2e` | menu, fundos escuros |
+| Verde principal | `#00795f` | botões e ações |
+| Verde vivo | `#00e394` | destaques e o ponto do `.io` |
+
+Tipografia: [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans).
+
+---
+
+<div align="center">
+
+Feito com ☕ por [Henrique Molinari](https://github.com/henrique-molinari)
+
+</div>

@@ -31,7 +31,7 @@ export default function Login() {
     <div className="login-fundo">
       <form className="login-caixa" onSubmit={enviar}>
         <div className="marca-icone login-icone"><Landmark size={22} /></div>
-        <h1>Fluxo Contábil</h1>
+        <h1>Extrato.io</h1>
         <p>Entre com seu e-mail e senha</p>
 
         <Alerta tipo="erro">{erro}</Alerta>
