@@ -1,8 +1,14 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Extrato.io — Do extrato bancário à informação" width="100%">
+<img src="assets/hero.png" alt="Extrato.io" width="860">
 
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/wordmark-light.png">
+  <img src="assets/wordmark-light.png" alt="Extrato.io" width="520">
+</picture>
+
+### Do extrato bancário à informação.
 
 **Mini ERP financeiro que transforma extratos bancários OFX em informação:<br>importa, classifica, analisa e exporta.**
 
@@ -273,7 +279,7 @@ Em [diagrams/](diagrams/) estão o **diagrama de classes** ([classes.puml](diagr
 
 ## 🎨 Identidade visual
 
-O logo é um **E** desenhado como as linhas de um extrato: a barra do meio, em verde, representa a movimentação classificada, e o ponto final é o `.io`. Os arquivos ficam em [assets/](assets/) (`logo.svg`, `banner.svg` e `banner.png`).
+O logo é um **E** desenhado como as linhas de um extrato: a barra do meio, em verde, representa a movimentação classificada, e o ponto final é o `.io`. Os arquivos ficam em [assets/](assets/) (`hero.png` é o emblema do topo, `wordmark-*.png` é o nome nos temas claro e escuro, e `logo.svg` é o ícone, usado também como favicon).
 
 | Cor | Hex | Uso |
 | --- | --- | --- |
